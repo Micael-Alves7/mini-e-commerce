@@ -4,48 +4,46 @@ export default function ProdutoForm({
   setProduto,
   onSubmit,
   carregando,
-  primeiroCampo
+  campos
 }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div>
         <label>Nome do jogo</label>
         <input
-          ref={primeiroCampo}
+          ref={campos.nome}
           type="text"
           value={produto.nome}
           onChange={(e) =>
             setProduto({ ...produto, nome: e.target.value })
           }
           className="w-full border p-2 rounded"
-          required
         />
       </div>
 
       <div>
         <label>Descrição</label>
         <textarea
+          ref={campos.descricao}
           value={produto.descricao}
           onChange={(e) =>
             setProduto({ ...produto, descricao: e.target.value })
           }
           className="w-full border p-2 rounded"
-          required
         />
       </div>
 
       <div>
         <label>Preço</label>
         <input
+          ref={campos.preco}
           type="number"
           step="0.01"
-          min="0.01"
           value={produto.preco}
           onChange={(e) =>
             setProduto({ ...produto, preco: e.target.value })
           }
           className="w-full border p-2 rounded"
-          required
         />
       </div>
 
@@ -64,26 +62,25 @@ export default function ProdutoForm({
       <div>
         <label>Estoque</label>
         <input
+          ref={campos.estoque}
           type="number"
-          min="0"
           value={produto.estoque}
           onChange={(e) =>
             setProduto({ ...produto, estoque: e.target.value })
           }
           className="w-full border p-2 rounded"
-          required
         />
       </div>
 
       <div>
         <label>Categoria</label>
         <select
+          ref={campos.categoria}
           value={produto.categoria}
           onChange={(e) =>
             setProduto({ ...produto, categoria: e.target.value })
           }
           className="w-full border p-2 rounded"
-          required
         >
           <option value="">Selecione uma categoria</option>
           <option value="PC">PC</option>

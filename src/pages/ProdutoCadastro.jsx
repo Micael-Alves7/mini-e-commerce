@@ -1,3 +1,4 @@
+
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -6,7 +7,12 @@ import ProdutoForm from "../components/ProdutoForm";
 
 export default function ProdutoCadastro() {
   const navigate = useNavigate();
-  const primeiroCampo = useRef(null);
+
+  const campoNome = useRef(null);
+  const campoDescricao = useRef(null);
+  const campoPreco = useRef(null);
+  const campoEstoque = useRef(null);
+  const campoCategoria = useRef(null);
 
   const [produto, setProduto] = useState({
     nome: "",
@@ -25,27 +31,31 @@ export default function ProdutoCadastro() {
 
     if (!produto.nome.trim()) {
       setErro("Informe o nome do jogo.");
-      primeiroCampo.current.focus();
+      campoNome.current.focus();
       return;
     }
 
     if (!produto.descricao.trim()) {
       setErro("Informe a descrição do jogo.");
+      campoDescricao.current.focus();
       return;
     }
 
-    if (Number(produto.preco) <= 0) {
+    if (Number(produto.preco) <= 0 || produto.preco === "") {
       setErro("Informe um preço válido.");
+      campoPreco.current.focus();
       return;
     }
 
     if (produto.estoque === "" || Number(produto.estoque) < 0) {
       setErro("Informe uma quantidade válida para o estoque.");
+      campoEstoque.current.focus();
       return;
     }
 
     if (!produto.categoria) {
       setErro("Selecione uma categoria.");
+      campoCategoria.current.focus();
       return;
     }
 
@@ -85,7 +95,13 @@ export default function ProdutoCadastro() {
         setProduto={setProduto}
         onSubmit={salvarProduto}
         carregando={carregando}
-        primeiroCampo={primeiroCampo}
+        campos={{
+          nome: campoNome,
+          descricao: campoDescricao,
+          preco: campoPreco,
+          estoque: campoEstoque,
+          categoria: campoCategoria
+        }}
       />
     </div>
   );

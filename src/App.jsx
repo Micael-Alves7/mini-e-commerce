@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+import { CarrinhoProvider } from "./context/CarrinhoContext";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Carrinho from "./pages/Carrinho";
@@ -24,4 +24,3 @@ export default function App() {
     </CarrinhoProvider>
   );
 }
-

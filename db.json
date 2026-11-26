@@ -1,11 +1,10 @@
-
 {
   "produtos": [
     {
       "id": 1,
       "nome": "God of War Ragnarök",
       "descricao": "Acompanhe Kratos e Atreus em uma jornada épica pela mitologia nórdica.",
-      "preco": 249.90,
+      "preco": 249.9,
       "imagem": "https://placehold.co/400x300?text=God+of+War",
       "estoque": 5,
       "categoria": "PlayStation"
@@ -14,7 +13,7 @@
       "id": 2,
       "nome": "EA Sports FC 26",
       "descricao": "Experimente partidas de futebol com clubes e jogadores de todo o mundo.",
-      "preco": 299.90,
+      "preco": 299.9,
       "imagem": "https://placehold.co/400x300?text=EA+Sports+FC+26",
       "estoque": 10,
       "categoria": "PC"
@@ -23,7 +22,7 @@
       "id": 3,
       "nome": "The Last of Us Part II",
       "descricao": "Uma emocionante aventura de sobrevivência em um mundo pós-apocalíptico.",
-      "preco": 199.90,
+      "preco": 199.9,
       "imagem": "https://placehold.co/400x300?text=The+Last+of+Us",
       "estoque": 0,
       "categoria": "PlayStation"
@@ -32,7 +31,7 @@
       "id": 4,
       "nome": "Forza Horizon 5",
       "descricao": "Explore um mundo aberto e participe de corridas com diversos carros.",
-      "preco": 179.90,
+      "preco": 179.9,
       "imagem": "https://placehold.co/400x300?text=Forza+Horizon+5",
       "estoque": 2,
       "categoria": "Xbox"
@@ -41,7 +40,7 @@
       "id": 5,
       "nome": "Minecraft",
       "descricao": "Explore mundos, construa estruturas e sobreviva usando sua criatividade.",
-      "preco": 99.90,
+      "preco": 99.9,
       "imagem": "https://placehold.co/400x300?text=Minecraft",
       "estoque": 8,
       "categoria": "PC"
@@ -50,7 +49,7 @@
       "id": 6,
       "nome": "The Legend of Zelda: Tears of the Kingdom",
       "descricao": "Explore Hyrule e descubra novas aventuras em um mundo fantástico.",
-      "preco": 349.90,
+      "preco": 349.9,
       "imagem": "https://placehold.co/400x300?text=Zelda",
       "estoque": 4,
       "categoria": "Nintendo Switch"
@@ -59,7 +58,7 @@
       "id": 7,
       "nome": "Red Dead Redemption 2",
       "descricao": "Viva uma aventura de mundo aberto no Velho Oeste americano.",
-      "preco": 159.90,
+      "preco": 159.9,
       "imagem": "https://placehold.co/400x300?text=Red+Dead+Redemption+2",
       "estoque": 1,
       "categoria": "PC"
@@ -68,10 +67,19 @@
       "id": 8,
       "nome": "Spider-Man 2",
       "descricao": "Controle Peter Parker e Miles Morales em uma aventura pela cidade de Nova York.",
-      "preco": 299.90,
+      "preco": 299.9,
       "imagem": "https://placehold.co/400x300?text=Spider-Man+2",
       "estoque": 6,
       "categoria": "PlayStation"
+    },
+    {
+      "nome": "\tJogo de Teste",
+      "descricao": "Produto cadastrado para testar a API",
+      "preco": 59.9,
+      "imagem": "",
+      "estoque": 5,
+      "categoria": "PC",
+      "id": 9
     }
   ]
 }
