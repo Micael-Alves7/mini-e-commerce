@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 import { listarProdutos } from "../service/Api";
@@ -39,7 +40,7 @@ export default function Home() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-6">
+      <h1 className="text-3xl font-bold text-white mb-6">
         Nossa loja de jogos
       </h1>
 

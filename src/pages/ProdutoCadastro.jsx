@@ -1,7 +1,6 @@
 
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
 import { cadastrarProduto } from "../service/Api";
 import ProdutoForm from "../components/ProdutoForm";
 
@@ -11,6 +10,7 @@ export default function ProdutoCadastro() {
   const campoNome = useRef(null);
   const campoDescricao = useRef(null);
   const campoPreco = useRef(null);
+  const campoImagem = useRef(null);
   const campoEstoque = useRef(null);
   const campoCategoria = useRef(null);
 
@@ -24,47 +24,60 @@ export default function ProdutoCadastro() {
   });
 
   const [carregando, setCarregando] = useState(false);
-  const [erro, setErro] = useState("");
+  const [erros, setErros] = useState({});
+  const [erroApi, setErroApi] = useState("");
 
   async function salvarProduto(event) {
     event.preventDefault();
 
-    if (!produto.nome.trim()) {
-      setErro("Informe o nome do jogo.");
-      campoNome.current.focus();
-      return;
+    const novosErros = {};
+
+    if (produto.nome.trim().length < 3) {
+      novosErros.nome = "O nome deve ter pelo menos 3 caracteres.";
     }
 
     if (!produto.descricao.trim()) {
-      setErro("Informe a descrição do jogo.");
-      campoDescricao.current.focus();
-      return;
+      novosErros.descricao = "Informe a descrição do jogo.";
     }
 
-    if (Number(produto.preco) <= 0 || produto.preco === "") {
-      setErro("Informe um preço válido.");
-      campoPreco.current.focus();
-      return;
+    if (produto.preco === "" || !Number.isFinite(Number(produto.preco)) || Number(produto.preco) <= 0) {
+      novosErros.preco = "Informe um preço válido maior que zero.";
     }
 
-    if (produto.estoque === "" || Number(produto.estoque) < 0) {
-      setErro("Informe uma quantidade válida para o estoque.");
-      campoEstoque.current.focus();
-      return;
+    if (!/^https?:\/\/.+/i.test(produto.imagem.trim())) {
+      novosErros.imagem = "Informe uma URL iniciada com http:// ou https://.";
+    }
+
+    if (produto.estoque === "" || !Number.isInteger(Number(produto.estoque)) || Number(produto.estoque) < 0) {
+      novosErros.estoque = "Informe um estoque inteiro igual ou maior que zero.";
     }
 
     if (!produto.categoria) {
-      setErro("Selecione uma categoria.");
-      campoCategoria.current.focus();
+      novosErros.categoria = "Selecione uma categoria.";
+    }
+
+    setErros(novosErros);
+    setErroApi("");
+
+    if (Object.keys(novosErros).length > 0) {
+      if (novosErros.nome) campoNome.current.focus();
+      else if (novosErros.descricao) campoDescricao.current.focus();
+      else if (novosErros.preco) campoPreco.current.focus();
+      else if (novosErros.imagem) campoImagem.current.focus();
+      else if (novosErros.estoque) campoEstoque.current.focus();
+      else if (novosErros.categoria) campoCategoria.current.focus();
+
       return;
     }
 
     try {
       setCarregando(true);
-      setErro("");
 
       await cadastrarProduto({
         ...produto,
+        nome: produto.nome.trim(),
+        descricao: produto.descricao.trim(),
+        imagem: produto.imagem.trim(),
         preco: Number(produto.preco),
         estoque: Number(produto.estoque)
       });
@@ -72,21 +85,23 @@ export default function ProdutoCadastro() {
       alert("Jogo cadastrado com sucesso!");
       navigate("/");
     } catch (error) {
-      setErro("Não foi possível cadastrar o jogo. Tente novamente.");
+      setErroApi("Não foi possível cadastrar o jogo. Tente novamente.");
     } finally {
       setCarregando(false);
     }
   }
 
+  const estiloErro = "text-red-400 text-sm mt-1";
+
   return (
-    <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-6">
+    <div className="max-w-2xl mx-auto bg-[#1B2838] border border-[#2A475E] rounded-xl p-6 shadow-lg">
+      <h1 className="text-3xl font-bold text-white mb-6">
         Cadastrar novo jogo
       </h1>
 
-      {erro && (
-        <p className="text-red-600 mb-4" role="alert">
-          {erro}
+      {erroApi && (
+        <p className="text-red-400 mb-4" role="alert">
+          {erroApi}
         </p>
       )}
 
@@ -99,9 +114,12 @@ export default function ProdutoCadastro() {
           nome: campoNome,
           descricao: campoDescricao,
           preco: campoPreco,
+          imagem: campoImagem,
           estoque: campoEstoque,
           categoria: campoCategoria
         }}
+        erros={erros}
+        estiloErro={estiloErro}
       />
     </div>
   );

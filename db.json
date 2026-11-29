@@ -5,25 +5,16 @@
       "nome": "God of War Ragnarök",
       "descricao": "Acompanhe Kratos e Atreus em uma jornada épica pela mitologia nórdica.",
       "preco": 249.9,
-      "imagem": "https://placehold.co/400x300?text=God+of+War",
+      "imagem": "https://cdn.akamai.steamstatic.com/steam/apps/2322010/library_600x900.jpg",
       "estoque": 5,
       "categoria": "PlayStation"
-    },
-    {
-      "id": 2,
-      "nome": "EA Sports FC 26",
-      "descricao": "Experimente partidas de futebol com clubes e jogadores de todo o mundo.",
-      "preco": 299.9,
-      "imagem": "https://placehold.co/400x300?text=EA+Sports+FC+26",
-      "estoque": 10,
-      "categoria": "PC"
     },
     {
       "id": 3,
       "nome": "The Last of Us Part II",
       "descricao": "Uma emocionante aventura de sobrevivência em um mundo pós-apocalíptico.",
       "preco": 199.9,
-      "imagem": "https://placehold.co/400x300?text=The+Last+of+Us",
+      "imagem": "https://cdn.akamai.steamstatic.com/steam/apps/2531310/library_600x900.jpg",
       "estoque": 0,
       "categoria": "PlayStation"
     },
@@ -32,7 +23,7 @@
       "nome": "Forza Horizon 5",
       "descricao": "Explore um mundo aberto e participe de corridas com diversos carros.",
       "preco": 179.9,
-      "imagem": "https://placehold.co/400x300?text=Forza+Horizon+5",
+      "imagem": "https://cdn.akamai.steamstatic.com/steam/apps/1551360/library_600x900.jpg",
       "estoque": 2,
       "categoria": "Xbox"
     },
@@ -41,7 +32,7 @@
       "nome": "Minecraft",
       "descricao": "Explore mundos, construa estruturas e sobreviva usando sua criatividade.",
       "preco": 99.9,
-      "imagem": "https://placehold.co/400x300?text=Minecraft",
+      "imagem": "https://cdn.akamai.steamstatic.com/steam/apps/1672970/library_600x900.jpg",
       "estoque": 8,
       "categoria": "PC"
     },
@@ -50,7 +41,7 @@
       "nome": "The Legend of Zelda: Tears of the Kingdom",
       "descricao": "Explore Hyrule e descubra novas aventuras em um mundo fantástico.",
       "preco": 349.9,
-      "imagem": "https://placehold.co/400x300?text=Zelda",
+      "imagem": "https://en.wikipedia.org/wiki/Special:FilePath/The_Legend_of_Zelda_Tears_of_the_Kingdom_cover.jpg",
       "estoque": 4,
       "categoria": "Nintendo Switch"
     },
@@ -59,7 +50,7 @@
       "nome": "Red Dead Redemption 2",
       "descricao": "Viva uma aventura de mundo aberto no Velho Oeste americano.",
       "preco": 159.9,
-      "imagem": "https://placehold.co/400x300?text=Red+Dead+Redemption+2",
+      "imagem": "https://cdn.akamai.steamstatic.com/steam/apps/1174180/library_600x900.jpg",
       "estoque": 1,
       "categoria": "PC"
     },
@@ -68,16 +59,16 @@
       "nome": "Spider-Man 2",
       "descricao": "Controle Peter Parker e Miles Morales em uma aventura pela cidade de Nova York.",
       "preco": 299.9,
-      "imagem": "https://placehold.co/400x300?text=Spider-Man+2",
+      "imagem": "https://cdn.akamai.steamstatic.com/steam/apps/2651280/library_600x900.jpg",
       "estoque": 6,
       "categoria": "PlayStation"
     },
     {
-      "nome": "\tJogo de Teste",
-      "descricao": "Produto cadastrado para testar a API",
-      "preco": 59.9,
-      "imagem": "",
-      "estoque": 5,
+      "nome": "Elden Ring",
+      "descricao": "Jogo de RPG",
+      "preco": 50.99,
+      "imagem": "https://placehold.co/400x300?text=Elden+Ring",
+      "estoque": 2,
       "categoria": "PC",
       "id": 9
     }

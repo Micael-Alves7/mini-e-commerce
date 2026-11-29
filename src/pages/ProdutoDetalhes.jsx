@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -16,6 +17,10 @@ export default function ProdutoDetalhes() {
   useEffect(() => {
     async function carregarProduto() {
       try {
+        setCarregando(true);
+        setErro("");
+        setProduto(null);
+
         const dados = await buscarProduto(id);
         setProduto(dados);
       } catch (error) {
@@ -27,6 +32,11 @@ export default function ProdutoDetalhes() {
 
     carregarProduto();
   }, [id]);
+
+  function imagemAlternativa(event) {
+    event.currentTarget.onerror = null;
+    event.currentTarget.src = "https://placehold.co/400x300?text=Sem+Imagem";
+  }
 
   function adicionarCarrinho() {
     const produtoExistente = carrinho.find(
@@ -48,6 +58,7 @@ export default function ProdutoDetalhes() {
       });
 
       setCarrinho(novoCarrinho);
+      alert("Quantidade atualizada no carrinho!");
       return;
     }
 
@@ -68,35 +79,47 @@ export default function ProdutoDetalhes() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-5xl mx-auto bg-[#1B2838] border border-[#2A475E] rounded-xl p-6 shadow-lg">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <img
-          src={produto.imagem}
+          src={produto.imagem || "https://placehold.co/400x300?text=Sem+Imagem"}
           alt={produto.nome}
-          className="w-full rounded-lg"
+          onError={imagemAlternativa}
+          className="w-full h-80 object-cover rounded-lg"
         />
 
-        <div>
-          <h1 className="text-3xl font-bold">
+        <div className="flex flex-col justify-center">
+          <h1 className="text-3xl font-bold text-white">
             {produto.nome}
           </h1>
 
-          <p className="text-gray-600 mt-4">
+          <p className="text-[#C7D5E0] mt-4 leading-relaxed">
             {produto.descricao}
           </p>
 
-          <p className="text-2xl font-bold mt-6">
+          <p className="text-[#66C0F4] text-3xl font-bold mt-6">
             R$ {produto.preco.toFixed(2)}
           </p>
 
-          <p className="mt-3">
-            Estoque disponível: {produto.estoque}
+          <p className="text-[#C7D5E0] mt-4">
+            Categoria: {produto.categoria}
+          </p>
+
+          <p className={`mt-2 font-semibold ${
+            produto.estoque === 0
+              ? "text-red-400"
+              : "text-green-400"
+          }`}>
+            {produto.estoque === 0
+              ? "Produto esgotado"
+              : `Estoque disponível: ${produto.estoque}`}
           </p>
 
           <button
+            type="button"
             onClick={adicionarCarrinho}
             disabled={produto.estoque === 0}
-            className="bg-blue-700 text-white px-6 py-3 rounded mt-6 disabled:bg-gray-400"
+            className="bg-[#2A475E] hover:bg-[#66C0F4] hover:text-[#171A21] text-white font-semibold px-6 py-3 rounded-lg mt-6 transition disabled:bg-gray-600 disabled:text-gray-300 disabled:cursor-not-allowed"
           >
             {produto.estoque === 0
               ? "Produto esgotado"
